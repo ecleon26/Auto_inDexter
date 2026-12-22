@@ -37,6 +37,7 @@ static void log_rte_tables(Query *query)
     }
 }
 
+
 static void handle_sigterm(int signum)
 {
    
@@ -161,17 +162,20 @@ auto_index_planner_hook(Query *parse, const char *query_string, int cursorOption
     //         }
     //     }
 
-      //     // // Get selected attributes
+    //     // // Get selected attributes
     //     // foreach (lc, parse->targetList)
     //     // {
     //     //     TargetEntry *tle = (TargetEntry *) lfirst(lc);
     //     //     if (tle->resjunk) continue; // Skip system columns
-        //     //     if (IsA(tle->expr, Var))
+            
+    //     //     if (IsA(tle->expr, Var))
     //     //     {
     //     //         Var *var = (Var *) tle->expr;
-      //     //         /* Get the corresponding RangeTblEntry */
+
+    //     //         /* Get the corresponding RangeTblEntry */
     //     //         RangeTblEntry *rte = (RangeTblEntry *) list_nth(parse->rtable, var->varno - 1);
-               //     //         if (rte->rtekind == RTE_RELATION) // Ensure it's a real table
+                
+    //     //         if (rte->rtekind == RTE_RELATION) // Ensure it's a real table
     //     //         {
     //     //             const char *colname = get_attname(rte->relid, var->varattno, false);
     //     //             elog(LOG, "AutoIndex: Table: %s, Column: %s", rte->eref->aliasname, colname);
